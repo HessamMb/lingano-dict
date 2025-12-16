@@ -1,0 +1,1 @@
+export { default as SoundIcon } from './Sound-icon';

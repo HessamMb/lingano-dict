@@ -1,13 +1,10 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Collapsible } from '@/components/ui/collapsible';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
 
 export default function TabTwoScreen() {
   return (
@@ -17,82 +14,120 @@ export default function TabTwoScreen() {
         <IconSymbol
           size={310}
           color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
+          name="book"
           style={styles.headerImage}
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
+        <ThemedText type="title" style={styles.title}>
+          Lingano Dictionary Features
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
+      
+      <ThemedText style={styles.description}>
+        A comprehensive offline-first dictionary application with advanced search capabilities and background processing.
+      </ThemedText>
+
+      <Collapsible title="🔍 Word Search Screen">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            Search Functionality
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            • Input field for searching words{'\n'}
+            • Calls GET /words API endpoint{'\n'}
+            • Displays results in a list{'\n'}
+            • Each item shows:{'\n'}
+            {'  '}- Lemma (word){'\n'}
+            {'  '}- CEFR level{'\n'}
+            {'  '}- Pronunciation{'\n'}
+            {'  '}- Small image if available{'\n'}
+            • Tapping an item opens the details page
+          </ThemedText>
+        </ThemedView>
       </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
+
+      <Collapsible title="📖 Word Details Screen">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            Comprehensive Word Information
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            Displays:{'\n'}
+            • Lemma{'\n'}
+            • Pronunciations{'\n'}
+            • General example{'\n'}
+            • Senses: POS, definition, examples{'\n'}
+            • Idioms (form + example){'\n'}
+            • Shows "Offline Data" badge when viewing cached data
+          </ThemedText>
+        </ThemedView>
       </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
+
+      <Collapsible title="💾 Offline Local Storage">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            SQLite Database
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            • Stores all search results locally{'\n'}
+            • Database fields:{'\n'}
+            {'  '}- id (word ID){'\n'}
+            {'  '}- lemma (for offline search){'\n'}
+            {'  '}- raw_json (full JSON response){'\n'}
+            {'  '}- updated_at (timestamp){'\n'}
+            • Automatic caching of API responses{'\n'}
+            • Fast local search capabilities
+          </ThemedText>
+        </ThemedView>
       </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
+
+      <Collapsible title="📡 Offline Mode">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            Seamless Offline Experience
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            • Automatic network detection{'\n'}
+            • Search uses local database when offline{'\n'}
+            • Shows "No offline data found" if no match{'\n'}
+            • Displays "Offline Mode" badge when using cached data{'\n'}
+            • Graceful fallback to offline search on API errors
+          </ThemedText>
+        </ThemedView>
       </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
+
+      <Collapsible title="🔄 Retry Queue & Background Worker">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            Smart Retry System
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            • Failed searches (network errors) are saved to queue{'\n'}
+            • Background worker runs every 10 seconds:{'\n'}
+            {'  '}- Checks if internet is available{'\n'}
+            {'  '}- Retries queued searches{'\n'}
+            {'  '}- On success: saves results and removes from queue{'\n'}
+            {'  '}- On failure: increments retry count{'\n'}
+            • Stops retrying after 3 failures{'\n'}
+            • Queue persists across app restarts
+          </ThemedText>
+        </ThemedView>
+      </Collapsible>
+
+      <Collapsible title="🎨 Themed Components">
+        <ThemedView style={styles.featureItem}>
+          <ThemedText type="defaultSemiBold" style={styles.featureTitle}>
+            Custom Themed UI
+          </ThemedText>
+          <ThemedText style={styles.featureText}>
+            • ThemedText - Text with light/dark mode support{'\n'}
+            • ThemedTextInput - Input field with theming{'\n'}
+            • ThemedButton - Button with multiple variants{'\n'}
+            • ThemedView - View with theme-aware background{'\n'}
+            • Automatic light/dark mode adaptation
+          </ThemedText>
+        </ThemedView>
       </Collapsible>
     </ParallaxScrollView>
   );
@@ -108,5 +143,25 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     gap: 8,
+    marginBottom: 8,
+  },
+  title: {
+    padding: 2,
+  },
+  description: {
+    marginBottom: 16,
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  featureItem: {
+    marginTop: 8,
+  },
+  featureTitle: {
+    marginBottom: 8,
+    fontSize: 16,
+  },
+  featureText: {
+    fontSize: 14,
+    lineHeight: 20,
   },
 });
